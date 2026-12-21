@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-20
+
+### Added
+
+- Scoped npm CLI packaging with an `agent-trace-clinic` executable and an allowlist limited to runtime files.
+
 ## [0.1.1] - 2026-11-02
 
 ### Added

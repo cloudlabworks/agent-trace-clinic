@@ -1,7 +1,6 @@
 {
-  "name": "agent-trace-clinic",
-  "version": "0.1.1",
-  "private": true,
+  "name": "@cloudlabworks/agent-trace-clinic",
+  "version": "0.1.2",
   "type": "module",
   "license": "MIT",
   "scripts": {
@@ -20,5 +19,24 @@
   },
   "overrides": {
     "minimatch": "11.0.10"
+  },
+  "description": "Local deterministic triage and usage reports for AI agent traces.",
+  "bin": {
+    "agent-trace-clinic": "cli.mjs"
+  },
+  "files": [
+    "cli.mjs",
+    "normalise.js",
+    "detectors.js",
+    "usage.js",
+    "report.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cloudlabworks/agent-trace-clinic.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
   }
 }

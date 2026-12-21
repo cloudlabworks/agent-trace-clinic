@@ -13,7 +13,7 @@ import { runDetectors, contextCurve } from './detectors.js';
 import { usage } from './usage.js';
 import { renderHtml } from './report.js';
 
-const USAGE = 'usage: node cli.mjs <trace.json|trace.jsonl|-> [--json | --html] [--steps] [--price N | --price-in N --price-out N] [--tasks 10,1000]';
+const USAGE = 'usage: agent-trace-clinic <trace.json|trace.jsonl|-> [--json | --html] [--steps] [--price N | --price-in N --price-out N] [--tasks 10,1000]';
 
 function parseArgs(argv) {
   const opts = { file: null, json: false, html: false, steps: false, price: null, tasks: null };
