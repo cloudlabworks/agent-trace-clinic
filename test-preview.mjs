@@ -13,6 +13,16 @@ test('HTML report escapes trace text and links actual evidence steps', () => {
   for (const finding of report.findings) for (const i of finding.steps) assert(html.includes('id="step-' + i + '"'));
   assert(html.includes("default-src 'none'"));
 });
+test('report frame can follow its own evidence links without gaining scripts', () => {
+  // srcdoc resolved "#step-N" against the app URL and frame-ancestors blocked it;
+  // a blob: URL needs frame-src blob: and a same-origin (still script-less) sandbox.
+  const index = readFileSync(new URL('index.html', import.meta.url), 'utf8');
+  const sandbox = index.match(/<iframe id="report"[^>]*sandbox="([^"]*)"/)[1].split(/\s+/);
+  assert.deepEqual(sandbox, ['allow-same-origin']);
+  const app = readFileSync(new URL('app.js', import.meta.url), 'utf8');
+  assert(!/\.srcdoc\s*=/.test(app)); assert(app.includes('URL.createObjectURL'));
+  assert(readFileSync(new URL('server.mjs', import.meta.url), 'utf8').includes("frame-src 'self' about: blob:"));
+});
 test('clean trace has no problem findings; unknown usage remains unknown', () => {
   const report = analyse('[{"role":"user","content":"Hello"},{"role":"assistant","content":"Hello"}]');
   assert.equal(report.findings.length, 0);
