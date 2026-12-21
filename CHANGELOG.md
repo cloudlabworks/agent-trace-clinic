@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-21
+
+### Fixed
+
+- Evidence links in the browser report did nothing useful: clicking "Step N" replaced the report with a blocked-frame error. The report was loaded with `srcdoc`, whose document resolves `#step-N` against the app page URL, so the frame navigated to the app itself and `frame-ancestors 'none'` refused it. The report now loads from a `blob:` URL (`frame-src` gains `blob:`) in a `sandbox="allow-same-origin"` frame, so links scroll within the report. Scripts stay blocked in the frame by the sandbox and by the report's `default-src 'none'` policy. The CLI and npm package are unchanged.
+
 ## [0.1.2] - 2026-12-20
 
 ### Added

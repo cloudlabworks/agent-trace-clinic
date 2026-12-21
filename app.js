@@ -3,13 +3,24 @@ import { renderHtml } from './report.js';
 const el = id => document.getElementById(id);
 const MAX = 2 * 1024 * 1024;
 let current = null;
-function clear() { current = null; el('html').disabled = true; el('json').disabled = true; el('report').srcdoc = ''; }
+// The report loads from a blob: URL, not srcdoc. A srcdoc document resolves
+// "#step-N" against the parent page's URL, so evidence links navigated the
+// frame to the app page itself, which frame-ancestors 'none' then blocked.
+let reportUrl = null;
+function showReport(html) {
+  const frame = el('report');
+  if (reportUrl) { URL.revokeObjectURL(reportUrl); reportUrl = null; }
+  if (html === null) { frame.src = 'about:blank'; return; }
+  reportUrl = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+  frame.src = reportUrl;
+}
+function clear() { current = null; el('html').disabled = true; el('json').disabled = true; showReport(null); }
 function inspect() {
   clear();
   try {
     if (new Blob([el('trace').value]).size > MAX) throw new Error('Trace exceeds the 2 MiB limit.');
     current = analyse(el('trace').value);
-    el('report').srcdoc = renderHtml(current);
+    showReport(renderHtml(current));
     el('html').disabled = false; el('json').disabled = false;
     el('status').textContent = current.steps.length + ' steps inspected; ' + current.findings.filter(f => f.severity !== 'info').length + ' findings.';
   } catch (e) { el('status').textContent = e.message; }
