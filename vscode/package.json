@@ -74,7 +74,7 @@
   },
   "scripts": {
     "vscode:prepublish": "npm run build",
-    "build": "esbuild extension.mjs --bundle --platform=node --format=cjs --external:vscode --target=node18 --outfile=dist/extension.cjs",
+    "build": "esbuild extension.mjs --bundle --platform=node --main-fields=module,main --format=cjs --external:vscode --target=node18 --outfile=dist/extension.cjs && node test/bundle.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "devDependencies": {
