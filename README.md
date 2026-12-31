@@ -23,6 +23,10 @@ node cli.mjs - < trace.json        # read from stdin
 
 Needs a current Node.js (tested with Node 26). The CLI exits 0 after a report, and 2 on unreadable input or an unrecognised format.
 
+## VS Code
+
+[Install Agent Trace Clinic for VS Code](vscode/README.md) to check the active trace and jump from Problems to the calls that triggered a finding. To build and test the extension from this repository, run `cd vscode && npm ci --ignore-scripts && npm test && npm run build`.
+
 ## npm CLI
 
 With Node.js 24 or newer, install `@cloudlabworks/agent-trace-clinic` and run `agent-trace-clinic trace.json --json`. The npm package contains the deterministic CLI only, not the browser app, experimental model pass, or trace datasets. Trace analysis runs locally.

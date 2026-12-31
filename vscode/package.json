@@ -1,0 +1,84 @@
+{
+  "name": "agent-trace-clinic",
+  "displayName": "Agent Trace Clinic",
+  "description": "Inspect local agent traces for tool loops, retry storms and unsupported completion claims. Jump from VS Code Problems to the evidence in JSON or JSONL.",
+  "version": "0.1.0",
+  "publisher": "cloudlabworks",
+  "license": "MIT",
+  "icon": "media/clinic.png",
+  "galleryBanner": {
+    "color": "#102b3b",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Linters",
+    "Visualization",
+    "Testing"
+  ],
+  "keywords": [
+    "agent",
+    "trace",
+    "MCP",
+    "JSONL",
+    "OpenTelemetry"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cloudlabworks/agent-trace-clinic.git",
+    "directory": "vscode"
+  },
+  "homepage": "https://github.com/cloudlabworks/agent-trace-clinic/tree/main/vscode",
+  "bugs": {
+    "url": "https://github.com/cloudlabworks/agent-trace-clinic/issues"
+  },
+  "main": "./dist/extension.cjs",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "agentTraceClinic.analyze",
+        "title": "Analyze Active Trace",
+        "category": "Agent Trace Clinic",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "agentTraceClinic.example",
+        "title": "Try Example Trace",
+        "category": "Agent Trace Clinic"
+      },
+      {
+        "command": "agentTraceClinic.clear",
+        "title": "Clear Findings",
+        "category": "Agent Trace Clinic"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "agentTraceClinic.analyze",
+          "when": "resourceExtname == .jsonl || resourceExtname == .ndjson || resourceExtname == .json",
+          "group": "navigation@28"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "esbuild extension.mjs --bundle --platform=node --main-fields=module,main --format=cjs --external:vscode --target=node18 --outfile=dist/extension.cjs && node test/bundle.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "jsonc-parser": "3.3.1"
+  }
+}
